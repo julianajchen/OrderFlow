@@ -1,17 +1,45 @@
 package com.orderflow;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.math.BigDecimal;
+import java.sql.SQLOutput;
+import java.util.Optional;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        ProductService productService = new ProductService();
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        Product product = new Product(1L, "Keyboard", new BigDecimal("199.90"), 10);
+
+        productService.addProduct(product);
+
+        /**for (Product p: productService.getAllProducts()){
+            System.out.println("ID: " + p.getId());
+            System.out.println("Name: " + p.getName());
+            System.out.println("Price: " + p.getPrice());
+            System.out.println("Stock: " + p.getStockQuantity());
         }
+
+        Optional<Product> result = productService.getProductById(2L);
+
+        result.ifPresent(product1 -> System.out.println("Found: " + product.getName()));
+        **/
+
+        Product updatedProduct = new Product(
+                1L,
+                "Mechanical Keyboard",
+                new BigDecimal("249.9"),
+                15
+        );
+
+        boolean updated = productService.updateProduct(1L, updatedProduct);
+
+        System.out.println("Updated: " + updated);
+
+        boolean deleted = productService.deleteProduct(1L);
+
+        System.out.println("Deleted: " + deleted);
+
     }
+
+
 }
